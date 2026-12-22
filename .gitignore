@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+target/
+.gradle/
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.log
+local.properties
+*.jks
+*.keystore
+tmp/
+*.backup
