@@ -144,4 +144,24 @@ public class ConnectionRequestController {
             "status", request.getStatus()
         ));
     }
+
+    @GetMapping("/my-requests")
+    public ResponseEntity<?> getMyRequests(Authentication authentication) {
+
+        User receiver = userRepository.findByEmail(authentication.getName())
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "User not found"));
+
+        var requests = requestRepository.findByReceiver_Id(receiver.getId());
+
+        var response = requests.stream().map(request -> Map.of(
+            "requestId", request.getId(),
+            "hostId", request.getHost().getId(),
+            "hostName", request.getHost().getUser().getName(),
+            "hostDevice", request.getHost().getDeviceName(),
+            "status", request.getStatus()
+        )).toList();
+
+        return ResponseEntity.ok(response);
+    }
 }

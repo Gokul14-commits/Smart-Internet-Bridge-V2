@@ -14,4 +14,6 @@ public interface ConnectionRequestRepository
     List<ConnectionRequest> findByHostUserIdAndStatus(
         Long userId, String status
     );
+
+    List<ConnectionRequest> findByReceiver_Id(Long receiverId);
 }
