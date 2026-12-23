@@ -83,5 +83,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         filterChain.doFilter(request, response);
+
+        var finalAuth = SecurityContextHolder.getContext().getAuthentication();
+        log.info(
+            "JWT request completed. Path: {}, Status: {}, Authenticated: {}",
+            request.getRequestURI(),
+            response.getStatus(),
+            finalAuth != null && finalAuth.isAuthenticated()
+        );
     }
 }
