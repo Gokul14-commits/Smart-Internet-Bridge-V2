@@ -43,9 +43,18 @@ public class HostController {
             .orElseThrow(() -> new ResponseStatusException(
                 HttpStatus.NOT_FOUND, "User not found"));
 
-        if (hostRepository.existsByUserIdAndStatus(user.getId(), "AVAILABLE")) {
-            throw new ResponseStatusException(
-                HttpStatus.CONFLICT, "You already have an available Host");
+        var existingHost = hostRepository.findFirstByUserIdAndStatus(
+            user.getId(), "AVAILABLE");
+
+        if (existingHost.isPresent()) {
+            Host host = existingHost.get();
+
+            return ResponseEntity.ok(Map.of(
+                "message", "Host already registered",
+                "hostId", host.getId(),
+                "deviceName", host.getDeviceName(),
+                "status", host.getStatus()
+            ));
         }
 
         Host host = new Host();

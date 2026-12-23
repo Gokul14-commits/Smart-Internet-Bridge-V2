@@ -11,4 +11,7 @@ public interface HostRepository extends JpaRepository<Host, Long> {
     List<Host> findByStatusAndUserIdNot(String status, Long userId);
 
     boolean existsByUserIdAndStatus(Long userId, String status);
+
+    java.util.Optional<Host> findFirstByUserIdAndStatus(
+        Long userId, String status);
 }
